@@ -1,0 +1,1958 @@
+{
+  "repo": "synthetic-support-history-2026",
+  "description": "Fictional support history used as a Relate graph demo. No real customer data.",
+  "products": [
+    {
+      "key": "product:Atlas Cloud",
+      "name": "Atlas Cloud"
+    },
+    {
+      "key": "product:Orbit Pay",
+      "name": "Orbit Pay"
+    },
+    {
+      "key": "product:Lumen CRM",
+      "name": "Lumen CRM"
+    }
+  ],
+  "components": [
+    {
+      "key": "component:Atlas Cloud::auth",
+      "name": "auth",
+      "product": "product:Atlas Cloud"
+    },
+    {
+      "key": "component:Atlas Cloud::api",
+      "name": "api",
+      "product": "product:Atlas Cloud"
+    },
+    {
+      "key": "component:Atlas Cloud::dashboard",
+      "name": "dashboard",
+      "product": "product:Atlas Cloud"
+    },
+    {
+      "key": "component:Atlas Cloud::export",
+      "name": "export",
+      "product": "product:Atlas Cloud"
+    },
+    {
+      "key": "component:Orbit Pay::checkout",
+      "name": "checkout",
+      "product": "product:Orbit Pay"
+    },
+    {
+      "key": "component:Orbit Pay::billing",
+      "name": "billing",
+      "product": "product:Orbit Pay"
+    },
+    {
+      "key": "component:Orbit Pay::webhooks",
+      "name": "webhooks",
+      "product": "product:Orbit Pay"
+    },
+    {
+      "key": "component:Orbit Pay::api",
+      "name": "api",
+      "product": "product:Orbit Pay"
+    },
+    {
+      "key": "component:Lumen CRM::sync",
+      "name": "sync",
+      "product": "product:Lumen CRM"
+    },
+    {
+      "key": "component:Lumen CRM::search",
+      "name": "search",
+      "product": "product:Lumen CRM"
+    },
+    {
+      "key": "component:Lumen CRM::notifications",
+      "name": "notifications",
+      "product": "product:Lumen CRM"
+    },
+    {
+      "key": "component:Lumen CRM::import",
+      "name": "import",
+      "product": "product:Lumen CRM"
+    }
+  ],
+  "symptoms": [
+    {
+      "key": "symptom:login-loop",
+      "name": "login loop",
+      "description": "Session restarts at the sign-in page after credentials are accepted."
+    },
+    {
+      "key": "symptom:token-refresh-error",
+      "name": "token refresh error",
+      "description": "API calls fail with 401 after an access token expires."
+    },
+    {
+      "key": "symptom:slow-dashboard",
+      "name": "slow dashboard",
+      "description": "Dashboard takes more than 20 seconds to load."
+    },
+    {
+      "key": "symptom:csv-export-empty",
+      "name": "CSV export empty",
+      "description": "Scheduled CSV exports contain headers only."
+    },
+    {
+      "key": "symptom:500-on-checkout",
+      "name": "500 on checkout",
+      "description": "Checkout returns HTTP 500 at payment confirmation."
+    },
+    {
+      "key": "symptom:invoice-mismatch",
+      "name": "invoice mismatch",
+      "description": "Invoice total does not match the captured payment."
+    },
+    {
+      "key": "symptom:webhook-retries",
+      "name": "webhook retries",
+      "description": "Webhook endpoint receives the same event many times."
+    },
+    {
+      "key": "symptom:duplicate-notifications",
+      "name": "duplicate notifications",
+      "description": "The same notification is delivered three or more times."
+    },
+    {
+      "key": "symptom:sync-stall",
+      "name": "sync stall",
+      "description": "Contact sync stops progressing with no error reported."
+    },
+    {
+      "key": "symptom:search-stale-results",
+      "name": "search stale results",
+      "description": "Search returns records that were deleted or renamed."
+    },
+    {
+      "key": "symptom:email-delay",
+      "name": "email delay",
+      "description": "Notification emails arrive 30 or more minutes late."
+    },
+    {
+      "key": "symptom:2fa-challenge-fails",
+      "name": "2FA challenge fails",
+      "description": "Valid second-factor codes are rejected."
+    }
+  ],
+  "causes": [
+    {
+      "key": "cause:expired-session-cookie",
+      "name": "expired session cookie",
+      "description": "Session cookie TTL was shortened without updating the refresh path."
+    },
+    {
+      "key": "cause:token-refresh-bug",
+      "name": "token refresh bug",
+      "description": "Refresh token rotation drops the new token on concurrent requests."
+    },
+    {
+      "key": "cause:cache-not-invalidated",
+      "name": "cache not invalidated",
+      "description": "Read replica cache survives a deploy and serves old state."
+    },
+    {
+      "key": "cause:queue-backlog",
+      "name": "queue backlog",
+      "description": "A stalled worker leaves queued jobs waiting for hours."
+    },
+    {
+      "key": "cause:rate-limit-misconfig",
+      "name": "rate limit misconfiguration",
+      "description": "A default limit replaced the tenant-specific override."
+    },
+    {
+      "key": "cause:schema-migration-mismatch",
+      "name": "schema migration mismatch",
+      "description": "Application code expects a column that the migration has not added yet."
+    },
+    {
+      "key": "cause:webhook-signature-mismatch",
+      "name": "webhook signature mismatch",
+      "description": "Signature verification uses an old secret after rotation."
+    },
+    {
+      "key": "cause:idempotency-key-missing",
+      "name": "idempotency key missing",
+      "description": "Retried requests are treated as new operations."
+    },
+    {
+      "key": "cause:clock-skew",
+      "name": "clock skew",
+      "description": "Worker clocks drift, so time-window checks reject valid events."
+    },
+    {
+      "key": "cause:index-not-rebuilt",
+      "name": "index not rebuilt",
+      "description": "Search index is not rebuilt after a bulk delete."
+    },
+    {
+      "key": "cause:permission-grant-revoked",
+      "name": "permission grant revoked",
+      "description": "A scope removal invalidates previously issued grants."
+    }
+  ],
+  "fixes": [
+    {
+      "key": "fix:F-001",
+      "title": "Restore session TTL and clear stale cookies",
+      "steps": "Set session TTL back to 24h, clear cookie store, redeploy auth.",
+      "verified": true,
+      "effective": "2026-02-11",
+      "success_count": 19,
+      "doc": "doc:D-014",
+      "causes": [
+        "cause:expired-session-cookie"
+      ],
+      "supersedes": [
+        "fix:F-002"
+      ]
+    },
+    {
+      "key": "fix:F-002",
+      "title": "Force cookie clear from the admin console",
+      "steps": "Ask the customer to clear cookies manually.",
+      "verified": false,
+      "effective": "2025-11-03",
+      "success_count": 4,
+      "doc": "doc:D-014",
+      "causes": [
+        "cause:expired-session-cookie"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-003",
+      "title": "Serialize refresh token rotation",
+      "steps": "Use a per-user lock around refresh token rotation and return the newest token.",
+      "verified": true,
+      "effective": "2026-03-02",
+      "success_count": 14,
+      "doc": "doc:D-021",
+      "causes": [
+        "cause:token-refresh-bug"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-004",
+      "title": "Bump cache version on deploy",
+      "steps": "Include the release hash in cache keys so deplays cannot serve stale data.",
+      "verified": true,
+      "effective": "2026-01-22",
+      "success_count": 11,
+      "doc": "doc:D-008",
+      "causes": [
+        "cause:cache-not-invalidated"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-005",
+      "title": "Drain and restart stalled workers",
+      "steps": "Pause intake, drain the queue, restart workers, then resume intake.",
+      "verified": true,
+      "effective": "2026-02-18",
+      "success_count": 9,
+      "doc": "doc:D-011",
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-006",
+      "title": "Restore tenant rate-limit overrides",
+      "steps": "Re-apply stored per-tenant limits after the config rollout.",
+      "verified": true,
+      "effective": "2026-04-07",
+      "success_count": 8,
+      "doc": "doc:D-017",
+      "causes": [
+        "cause:rate-limit-misconfig"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-007",
+      "title": "Run migration before application rollout",
+      "steps": "Order deploy steps so migrations finish first; add a readiness check.",
+      "verified": true,
+      "effective": "2026-03-19",
+      "success_count": 7,
+      "doc": "doc:D-023",
+      "causes": [
+        "cause:schema-migration-mismatch"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-008",
+      "title": "Reload webhook signing secret",
+      "steps": "Load the current secret from the vault and replay failed events.",
+      "verified": true,
+      "effective": "2026-05-04",
+      "success_count": 12,
+      "doc": "doc:D-019",
+      "causes": [
+        "cause:webhook-signature-mismatch"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-009",
+      "title": "Enable idempotency keys on retries",
+      "steps": "Require an idempotency key header and deduplicate within 24h.",
+      "verified": true,
+      "effective": "2026-04-28",
+      "success_count": 10,
+      "doc": "doc:D-016",
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-010",
+      "title": "Enable NTP on all workers",
+      "steps": "Deploy NTP sync and reject events with >30s drift.",
+      "verified": true,
+      "effective": "2026-02-25",
+      "success_count": 6,
+      "doc": "doc:D-013",
+      "causes": [
+        "cause:clock-skew"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-011",
+      "title": "Rebuild search index after bulk deletes",
+      "steps": "Trigger a full reindex after bulk import or delete jobs.",
+      "verified": true,
+      "effective": "2026-06-01",
+      "success_count": 13,
+      "doc": "doc:D-026",
+      "causes": [
+        "cause:index-not-rebuilt"
+      ],
+      "supersedes": []
+    },
+    {
+      "key": "fix:F-012",
+      "title": "Re-grant revoked scopes",
+      "steps": "Restore the missing scope with an audited grant; add a regression check.",
+      "verified": true,
+      "effective": "2026-05-16",
+      "success_count": 5,
+      "doc": "doc:D-029",
+      "causes": [
+        "cause:permission-grant-revoked"
+      ],
+      "supersedes": []
+    }
+  ],
+  "docs": [
+    {
+      "key": "doc:D-008",
+      "title": "Deploy and cache runbook",
+      "section": "Cache invalidation"
+    },
+    {
+      "key": "doc:D-011",
+      "title": "Queue operations",
+      "section": "Stalled workers"
+    },
+    {
+      "key": "doc:D-013",
+      "title": "Time synchronisation standard",
+      "section": "Worker clocks"
+    },
+    {
+      "key": "doc:D-014",
+      "title": "Atlas authentication runbook",
+      "section": "Session handling"
+    },
+    {
+      "key": "doc:D-016",
+      "title": "Payment retry policy",
+      "section": "Idempotency"
+    },
+    {
+      "key": "doc:D-017",
+      "title": "Rate limit configuration",
+      "section": "Tenant overrides"
+    },
+    {
+      "key": "doc:D-019",
+      "title": "Webhook verification",
+      "section": "Secret rotation"
+    },
+    {
+      "key": "doc:D-021",
+      "title": "Token rotation design",
+      "section": "Concurrency"
+    },
+    {
+      "key": "doc:D-023",
+      "title": "Migration checklist",
+      "section": "Deploy ordering"
+    },
+    {
+      "key": "doc:D-026",
+      "title": "Search index operations",
+      "section": "Reindex triggers"
+    },
+    {
+      "key": "doc:D-029",
+      "title": "Scopes and grants",
+      "section": "Audit and restore"
+    }
+  ],
+  "teams": [
+    {
+      "key": "team:Auth Team",
+      "name": "Auth Team"
+    },
+    {
+      "key": "team:Platform Team",
+      "name": "Platform Team"
+    },
+    {
+      "key": "team:Billing Team",
+      "name": "Billing Team"
+    },
+    {
+      "key": "team:Integrations Team",
+      "name": "Integrations Team"
+    }
+  ],
+  "tickets": [
+    {
+      "key": "T-1001",
+      "title": "Login Loop on Atlas Cloud auth",
+      "body": "Synthetic ticket. Customer reports login loop while using Atlas Cloud auth. Steps observed: sign in, open auth, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::auth",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-03-13",
+      "tier": "enterprise",
+      "channel": "email",
+      "symptoms": [
+        "symptom:login-loop"
+      ],
+      "causes": [
+        "cause:expired-session-cookie"
+      ],
+      "fixes": [
+        "fix:F-001"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1002",
+      "title": "Login Loop after latest auth release",
+      "body": "Synthetic ticket. Customer reports login loop while using Atlas Cloud auth. Steps observed: sign in, open auth, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::auth",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-02-12",
+      "tier": "enterprise",
+      "channel": "email",
+      "symptoms": [
+        "symptom:login-loop"
+      ],
+      "causes": [
+        "cause:expired-session-cookie"
+      ],
+      "fixes": [
+        "fix:F-001"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1003",
+      "title": "Customer cannot complete auth workflow",
+      "body": "Synthetic ticket. Customer reports login loop while using Atlas Cloud auth. Steps observed: sign in, open auth, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::auth",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-01-03",
+      "tier": "business",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:login-loop"
+      ],
+      "causes": [
+        "cause:expired-session-cookie"
+      ],
+      "fixes": [
+        "fix:F-001"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1004",
+      "title": "Intermittent login loop reported",
+      "body": "Synthetic ticket. Customer reports login loop while using Atlas Cloud auth. Steps observed: sign in, open auth, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::auth",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-04-03",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:login-loop"
+      ],
+      "causes": [
+        "cause:expired-session-cookie"
+      ],
+      "fixes": [
+        "fix:F-001"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1005",
+      "title": "Repeated login loop incident",
+      "body": "Synthetic ticket. Customer reports login loop while using Atlas Cloud auth. Steps observed: sign in, open auth, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::auth",
+      "severity": "low",
+      "status": "duplicate",
+      "created": "2026-02-08",
+      "tier": "enterprise",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:login-loop"
+      ],
+      "causes": [
+        "cause:expired-session-cookie"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1001",
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1006",
+      "title": "Login Loop still happening",
+      "body": "Synthetic ticket. Customer reports login loop while using Atlas Cloud auth. Steps observed: sign in, open auth, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::auth",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-07-02",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:login-loop"
+      ],
+      "causes": [
+        "cause:expired-session-cookie"
+      ],
+      "fixes": [
+        "fix:F-001"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1007",
+      "title": "Token Refresh Error on Atlas Cloud api",
+      "body": "Synthetic ticket. Customer reports token refresh error while using Atlas Cloud api. Steps observed: sign in, open api, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::api",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-05-14",
+      "tier": "starter",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:token-refresh-error"
+      ],
+      "causes": [
+        "cause:token-refresh-bug"
+      ],
+      "fixes": [
+        "fix:F-003"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1008",
+      "title": "Token Refresh Error after latest api release",
+      "body": "Synthetic ticket. Customer reports token refresh error while using Atlas Cloud api. Steps observed: sign in, open api, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::api",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-05-18",
+      "tier": "enterprise",
+      "channel": "email",
+      "symptoms": [
+        "symptom:token-refresh-error"
+      ],
+      "causes": [
+        "cause:token-refresh-bug"
+      ],
+      "fixes": [
+        "fix:F-003"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1009",
+      "title": "Customer cannot complete api workflow",
+      "body": "Synthetic ticket. Customer reports token refresh error while using Atlas Cloud api. Steps observed: sign in, open api, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::api",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-04-12",
+      "tier": "starter",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:token-refresh-error"
+      ],
+      "causes": [
+        "cause:token-refresh-bug"
+      ],
+      "fixes": [
+        "fix:F-003"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1010",
+      "title": "Intermittent token refresh error reported",
+      "body": "Synthetic ticket. Customer reports token refresh error while using Atlas Cloud api. Steps observed: sign in, open api, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::api",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-01-20",
+      "tier": "starter",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:token-refresh-error"
+      ],
+      "causes": [
+        "cause:token-refresh-bug"
+      ],
+      "fixes": [
+        "fix:F-003"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1011",
+      "title": "Repeated token refresh error incident",
+      "body": "Synthetic ticket. Customer reports token refresh error while using Atlas Cloud api. Steps observed: sign in, open api, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::api",
+      "severity": "critical",
+      "status": "duplicate",
+      "created": "2026-06-15",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:token-refresh-error"
+      ],
+      "causes": [
+        "cause:token-refresh-bug"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1007",
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1012",
+      "title": "Token Refresh Error still happening",
+      "body": "Synthetic ticket. Customer reports token refresh error while using Atlas Cloud api. Steps observed: sign in, open api, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::api",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-05-08",
+      "tier": "starter",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:token-refresh-error"
+      ],
+      "causes": [
+        "cause:token-refresh-bug"
+      ],
+      "fixes": [
+        "fix:F-003"
+      ],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1013",
+      "title": "Slow Dashboard on Atlas Cloud dashboard",
+      "body": "Synthetic ticket. Customer reports slow dashboard while using Atlas Cloud dashboard. Steps observed: sign in, open dashboard, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::dashboard",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-02-19",
+      "tier": "business",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:slow-dashboard"
+      ],
+      "causes": [
+        "cause:cache-not-invalidated"
+      ],
+      "fixes": [
+        "fix:F-004"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1014",
+      "title": "Slow Dashboard after latest dashboard release",
+      "body": "Synthetic ticket. Customer reports slow dashboard while using Atlas Cloud dashboard. Steps observed: sign in, open dashboard, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::dashboard",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-06-24",
+      "tier": "business",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:slow-dashboard"
+      ],
+      "causes": [
+        "cause:cache-not-invalidated"
+      ],
+      "fixes": [
+        "fix:F-004"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1015",
+      "title": "Customer cannot complete dashboard workflow",
+      "body": "Synthetic ticket. Customer reports slow dashboard while using Atlas Cloud dashboard. Steps observed: sign in, open dashboard, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::dashboard",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-02-17",
+      "tier": "business",
+      "channel": "email",
+      "symptoms": [
+        "symptom:slow-dashboard"
+      ],
+      "causes": [
+        "cause:cache-not-invalidated"
+      ],
+      "fixes": [
+        "fix:F-004"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1016",
+      "title": "Intermittent slow dashboard reported",
+      "body": "Synthetic ticket. Customer reports slow dashboard while using Atlas Cloud dashboard. Steps observed: sign in, open dashboard, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::dashboard",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-03-16",
+      "tier": "business",
+      "channel": "email",
+      "symptoms": [
+        "symptom:slow-dashboard"
+      ],
+      "causes": [
+        "cause:cache-not-invalidated"
+      ],
+      "fixes": [
+        "fix:F-004"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1017",
+      "title": "Repeated slow dashboard incident",
+      "body": "Synthetic ticket. Customer reports slow dashboard while using Atlas Cloud dashboard. Steps observed: sign in, open dashboard, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::dashboard",
+      "severity": "low",
+      "status": "duplicate",
+      "created": "2026-06-11",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:slow-dashboard"
+      ],
+      "causes": [
+        "cause:cache-not-invalidated"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1013",
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1018",
+      "title": "Slow Dashboard still happening",
+      "body": "Synthetic ticket. Customer reports slow dashboard while using Atlas Cloud dashboard. Steps observed: sign in, open dashboard, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::dashboard",
+      "severity": "critical",
+      "status": "investigating",
+      "created": "2026-08-03",
+      "tier": "starter",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:slow-dashboard"
+      ],
+      "causes": [],
+      "fixes": [],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1019",
+      "title": "Csv Export Empty on Atlas Cloud export",
+      "body": "Synthetic ticket. Customer reports CSV export empty while using Atlas Cloud export. Steps observed: sign in, open export, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::export",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-02-02",
+      "tier": "enterprise",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:csv-export-empty"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [
+        "fix:F-005"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1020",
+      "title": "Csv Export Empty after latest export release",
+      "body": "Synthetic ticket. Customer reports CSV export empty while using Atlas Cloud export. Steps observed: sign in, open export, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::export",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-08-10",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:csv-export-empty"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [
+        "fix:F-005"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1021",
+      "title": "Customer cannot complete export workflow",
+      "body": "Synthetic ticket. Customer reports CSV export empty while using Atlas Cloud export. Steps observed: sign in, open export, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::export",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-01-15",
+      "tier": "business",
+      "channel": "email",
+      "symptoms": [
+        "symptom:csv-export-empty"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [
+        "fix:F-005"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1022",
+      "title": "Intermittent CSV export empty reported",
+      "body": "Synthetic ticket. Customer reports CSV export empty while using Atlas Cloud export. Steps observed: sign in, open export, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::export",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-08-02",
+      "tier": "starter",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:csv-export-empty"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [
+        "fix:F-005"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1023",
+      "title": "Repeated CSV export empty incident",
+      "body": "Synthetic ticket. Customer reports CSV export empty while using Atlas Cloud export. Steps observed: sign in, open export, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::export",
+      "severity": "medium",
+      "status": "duplicate",
+      "created": "2026-04-13",
+      "tier": "business",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:csv-export-empty"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1019",
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1024",
+      "title": "Csv Export Empty still happening",
+      "body": "Synthetic ticket. Customer reports CSV export empty while using Atlas Cloud export. Steps observed: sign in, open export, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::export",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-03-15",
+      "tier": "business",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:csv-export-empty"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [
+        "fix:F-005"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1025",
+      "title": "500 On Checkout on Orbit Pay checkout",
+      "body": "Synthetic ticket. Customer reports 500 on checkout while using Orbit Pay checkout. Steps observed: sign in, open checkout, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::checkout",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-03-27",
+      "tier": "business",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:500-on-checkout"
+      ],
+      "causes": [
+        "cause:schema-migration-mismatch"
+      ],
+      "fixes": [
+        "fix:F-007"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1026",
+      "title": "500 On Checkout after latest checkout release",
+      "body": "Synthetic ticket. Customer reports 500 on checkout while using Orbit Pay checkout. Steps observed: sign in, open checkout, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::checkout",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-07-12",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:500-on-checkout"
+      ],
+      "causes": [
+        "cause:schema-migration-mismatch"
+      ],
+      "fixes": [
+        "fix:F-007"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1027",
+      "title": "Customer cannot complete checkout workflow",
+      "body": "Synthetic ticket. Customer reports 500 on checkout while using Orbit Pay checkout. Steps observed: sign in, open checkout, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::checkout",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-03-03",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:500-on-checkout"
+      ],
+      "causes": [
+        "cause:schema-migration-mismatch"
+      ],
+      "fixes": [
+        "fix:F-007"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1028",
+      "title": "Intermittent 500 on checkout reported",
+      "body": "Synthetic ticket. Customer reports 500 on checkout while using Orbit Pay checkout. Steps observed: sign in, open checkout, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::checkout",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-04-01",
+      "tier": "business",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:500-on-checkout"
+      ],
+      "causes": [
+        "cause:schema-migration-mismatch"
+      ],
+      "fixes": [
+        "fix:F-007"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1029",
+      "title": "Repeated 500 on checkout incident",
+      "body": "Synthetic ticket. Customer reports 500 on checkout while using Orbit Pay checkout. Steps observed: sign in, open checkout, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::checkout",
+      "severity": "medium",
+      "status": "duplicate",
+      "created": "2026-05-10",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:500-on-checkout"
+      ],
+      "causes": [
+        "cause:schema-migration-mismatch"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1025",
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1030",
+      "title": "500 On Checkout still happening",
+      "body": "Synthetic ticket. Customer reports 500 on checkout while using Orbit Pay checkout. Steps observed: sign in, open checkout, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::checkout",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-06-20",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:500-on-checkout"
+      ],
+      "causes": [
+        "cause:schema-migration-mismatch"
+      ],
+      "fixes": [
+        "fix:F-007"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1031",
+      "title": "Invoice Mismatch on Orbit Pay billing",
+      "body": "Synthetic ticket. Customer reports invoice mismatch while using Orbit Pay billing. Steps observed: sign in, open billing, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::billing",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-01-15",
+      "tier": "enterprise",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:invoice-mismatch"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1032",
+      "title": "Invoice Mismatch after latest billing release",
+      "body": "Synthetic ticket. Customer reports invoice mismatch while using Orbit Pay billing. Steps observed: sign in, open billing, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::billing",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-07-13",
+      "tier": "business",
+      "channel": "email",
+      "symptoms": [
+        "symptom:invoice-mismatch"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1033",
+      "title": "Customer cannot complete billing workflow",
+      "body": "Synthetic ticket. Customer reports invoice mismatch while using Orbit Pay billing. Steps observed: sign in, open billing, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::billing",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-07-02",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:invoice-mismatch"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1034",
+      "title": "Intermittent invoice mismatch reported",
+      "body": "Synthetic ticket. Customer reports invoice mismatch while using Orbit Pay billing. Steps observed: sign in, open billing, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::billing",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-08-06",
+      "tier": "starter",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:invoice-mismatch"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1035",
+      "title": "Repeated invoice mismatch incident",
+      "body": "Synthetic ticket. Customer reports invoice mismatch while using Orbit Pay billing. Steps observed: sign in, open billing, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::billing",
+      "severity": "low",
+      "status": "duplicate",
+      "created": "2026-02-01",
+      "tier": "enterprise",
+      "channel": "email",
+      "symptoms": [
+        "symptom:invoice-mismatch"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1031",
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1036",
+      "title": "Invoice Mismatch still happening",
+      "body": "Synthetic ticket. Customer reports invoice mismatch while using Orbit Pay billing. Steps observed: sign in, open billing, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::billing",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-06-20",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:invoice-mismatch"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1037",
+      "title": "Webhook Retries on Orbit Pay webhooks",
+      "body": "Synthetic ticket. Customer reports webhook retries while using Orbit Pay webhooks. Steps observed: sign in, open webhooks, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::webhooks",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-07-05",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:webhook-retries"
+      ],
+      "causes": [
+        "cause:webhook-signature-mismatch"
+      ],
+      "fixes": [
+        "fix:F-008"
+      ],
+      "duplicate_of": null,
+      "team": "team:Integrations Team"
+    },
+    {
+      "key": "T-1038",
+      "title": "Webhook Retries after latest webhooks release",
+      "body": "Synthetic ticket. Customer reports webhook retries while using Orbit Pay webhooks. Steps observed: sign in, open webhooks, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::webhooks",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-06-16",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:webhook-retries"
+      ],
+      "causes": [
+        "cause:webhook-signature-mismatch"
+      ],
+      "fixes": [
+        "fix:F-008"
+      ],
+      "duplicate_of": null,
+      "team": "team:Integrations Team"
+    },
+    {
+      "key": "T-1039",
+      "title": "Customer cannot complete webhooks workflow",
+      "body": "Synthetic ticket. Customer reports webhook retries while using Orbit Pay webhooks. Steps observed: sign in, open webhooks, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::webhooks",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-08-16",
+      "tier": "business",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:webhook-retries"
+      ],
+      "causes": [
+        "cause:webhook-signature-mismatch"
+      ],
+      "fixes": [
+        "fix:F-008"
+      ],
+      "duplicate_of": null,
+      "team": "team:Integrations Team"
+    },
+    {
+      "key": "T-1040",
+      "title": "Intermittent webhook retries reported",
+      "body": "Synthetic ticket. Customer reports webhook retries while using Orbit Pay webhooks. Steps observed: sign in, open webhooks, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::webhooks",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-03-04",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:webhook-retries"
+      ],
+      "causes": [
+        "cause:webhook-signature-mismatch"
+      ],
+      "fixes": [
+        "fix:F-008"
+      ],
+      "duplicate_of": null,
+      "team": "team:Integrations Team"
+    },
+    {
+      "key": "T-1041",
+      "title": "Repeated webhook retries incident",
+      "body": "Synthetic ticket. Customer reports webhook retries while using Orbit Pay webhooks. Steps observed: sign in, open webhooks, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::webhooks",
+      "severity": "high",
+      "status": "duplicate",
+      "created": "2026-08-27",
+      "tier": "enterprise",
+      "channel": "email",
+      "symptoms": [
+        "symptom:webhook-retries"
+      ],
+      "causes": [
+        "cause:webhook-signature-mismatch"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1037",
+      "team": "team:Integrations Team"
+    },
+    {
+      "key": "T-1042",
+      "title": "Webhook Retries still happening",
+      "body": "Synthetic ticket. Customer reports webhook retries while using Orbit Pay webhooks. Steps observed: sign in, open webhooks, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Orbit Pay",
+      "component": "component:Orbit Pay::webhooks",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-04-17",
+      "tier": "business",
+      "channel": "email",
+      "symptoms": [
+        "symptom:webhook-retries"
+      ],
+      "causes": [
+        "cause:webhook-signature-mismatch"
+      ],
+      "fixes": [
+        "fix:F-008"
+      ],
+      "duplicate_of": null,
+      "team": "team:Integrations Team"
+    },
+    {
+      "key": "T-1043",
+      "title": "Duplicate Notifications on Lumen CRM notifications",
+      "body": "Synthetic ticket. Customer reports duplicate notifications while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-05-21",
+      "tier": "starter",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:duplicate-notifications"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1044",
+      "title": "Duplicate Notifications after latest notifications release",
+      "body": "Synthetic ticket. Customer reports duplicate notifications while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-06-06",
+      "tier": "business",
+      "channel": "email",
+      "symptoms": [
+        "symptom:duplicate-notifications"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1045",
+      "title": "Customer cannot complete notifications workflow",
+      "body": "Synthetic ticket. Customer reports duplicate notifications while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-04-20",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:duplicate-notifications"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1046",
+      "title": "Intermittent duplicate notifications reported",
+      "body": "Synthetic ticket. Customer reports duplicate notifications while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-04-07",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:duplicate-notifications"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1047",
+      "title": "Repeated duplicate notifications incident",
+      "body": "Synthetic ticket. Customer reports duplicate notifications while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "high",
+      "status": "duplicate",
+      "created": "2026-01-01",
+      "tier": "business",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:duplicate-notifications"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1043",
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1048",
+      "title": "Duplicate Notifications still happening",
+      "body": "Synthetic ticket. Customer reports duplicate notifications while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "high",
+      "status": "resolved",
+      "created": "2026-04-23",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:duplicate-notifications"
+      ],
+      "causes": [
+        "cause:idempotency-key-missing"
+      ],
+      "fixes": [
+        "fix:F-009"
+      ],
+      "duplicate_of": null,
+      "team": "team:Billing Team"
+    },
+    {
+      "key": "T-1049",
+      "title": "Sync Stall on Lumen CRM sync",
+      "body": "Synthetic ticket. Customer reports sync stall while using Lumen CRM sync. Steps observed: sign in, open sync, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::sync",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-06-12",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:sync-stall"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [
+        "fix:F-005"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1050",
+      "title": "Sync Stall after latest sync release",
+      "body": "Synthetic ticket. Customer reports sync stall while using Lumen CRM sync. Steps observed: sign in, open sync, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::sync",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-04-16",
+      "tier": "starter",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:sync-stall"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [
+        "fix:F-005"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1051",
+      "title": "Customer cannot complete sync workflow",
+      "body": "Synthetic ticket. Customer reports sync stall while using Lumen CRM sync. Steps observed: sign in, open sync, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::sync",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-08-20",
+      "tier": "enterprise",
+      "channel": "email",
+      "symptoms": [
+        "symptom:sync-stall"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [
+        "fix:F-005"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1052",
+      "title": "Intermittent sync stall reported",
+      "body": "Synthetic ticket. Customer reports sync stall while using Lumen CRM sync. Steps observed: sign in, open sync, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::sync",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-06-26",
+      "tier": "enterprise",
+      "channel": "email",
+      "symptoms": [
+        "symptom:sync-stall"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [
+        "fix:F-005"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1053",
+      "title": "Repeated sync stall incident",
+      "body": "Synthetic ticket. Customer reports sync stall while using Lumen CRM sync. Steps observed: sign in, open sync, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::sync",
+      "severity": "low",
+      "status": "duplicate",
+      "created": "2026-07-26",
+      "tier": "enterprise",
+      "channel": "email",
+      "symptoms": [
+        "symptom:sync-stall"
+      ],
+      "causes": [
+        "cause:queue-backlog"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1049",
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1054",
+      "title": "Sync Stall still happening",
+      "body": "Synthetic ticket. Customer reports sync stall while using Lumen CRM sync. Steps observed: sign in, open sync, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::sync",
+      "severity": "critical",
+      "status": "investigating",
+      "created": "2026-03-14",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:sync-stall"
+      ],
+      "causes": [],
+      "fixes": [],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1055",
+      "title": "Search Stale Results on Lumen CRM search",
+      "body": "Synthetic ticket. Customer reports search stale results while using Lumen CRM search. Steps observed: sign in, open search, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::search",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-07-15",
+      "tier": "business",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:search-stale-results"
+      ],
+      "causes": [
+        "cause:index-not-rebuilt"
+      ],
+      "fixes": [
+        "fix:F-011"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1056",
+      "title": "Search Stale Results after latest search release",
+      "body": "Synthetic ticket. Customer reports search stale results while using Lumen CRM search. Steps observed: sign in, open search, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::search",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-03-06",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:search-stale-results"
+      ],
+      "causes": [
+        "cause:index-not-rebuilt"
+      ],
+      "fixes": [
+        "fix:F-011"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1057",
+      "title": "Customer cannot complete search workflow",
+      "body": "Synthetic ticket. Customer reports search stale results while using Lumen CRM search. Steps observed: sign in, open search, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::search",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-08-26",
+      "tier": "enterprise",
+      "channel": "email",
+      "symptoms": [
+        "symptom:search-stale-results"
+      ],
+      "causes": [
+        "cause:index-not-rebuilt"
+      ],
+      "fixes": [
+        "fix:F-011"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1058",
+      "title": "Intermittent search stale results reported",
+      "body": "Synthetic ticket. Customer reports search stale results while using Lumen CRM search. Steps observed: sign in, open search, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::search",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-06-05",
+      "tier": "enterprise",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:search-stale-results"
+      ],
+      "causes": [
+        "cause:index-not-rebuilt"
+      ],
+      "fixes": [
+        "fix:F-011"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1059",
+      "title": "Repeated search stale results incident",
+      "body": "Synthetic ticket. Customer reports search stale results while using Lumen CRM search. Steps observed: sign in, open search, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::search",
+      "severity": "medium",
+      "status": "duplicate",
+      "created": "2026-01-01",
+      "tier": "enterprise",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:search-stale-results"
+      ],
+      "causes": [
+        "cause:index-not-rebuilt"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1055",
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1060",
+      "title": "Search Stale Results still happening",
+      "body": "Synthetic ticket. Customer reports search stale results while using Lumen CRM search. Steps observed: sign in, open search, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::search",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-03-14",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:search-stale-results"
+      ],
+      "causes": [
+        "cause:index-not-rebuilt"
+      ],
+      "fixes": [
+        "fix:F-011"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1061",
+      "title": "Email Delay on Lumen CRM notifications",
+      "body": "Synthetic ticket. Customer reports email delay while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "low",
+      "status": "resolved",
+      "created": "2026-05-07",
+      "tier": "business",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:email-delay"
+      ],
+      "causes": [
+        "cause:clock-skew"
+      ],
+      "fixes": [
+        "fix:F-010"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1062",
+      "title": "Email Delay after latest notifications release",
+      "body": "Synthetic ticket. Customer reports email delay while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-06-09",
+      "tier": "enterprise",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:email-delay"
+      ],
+      "causes": [
+        "cause:clock-skew"
+      ],
+      "fixes": [
+        "fix:F-010"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1063",
+      "title": "Customer cannot complete notifications workflow",
+      "body": "Synthetic ticket. Customer reports email delay while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "medium",
+      "status": "resolved",
+      "created": "2026-01-24",
+      "tier": "business",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:email-delay"
+      ],
+      "causes": [
+        "cause:clock-skew"
+      ],
+      "fixes": [
+        "fix:F-010"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1064",
+      "title": "Intermittent email delay reported",
+      "body": "Synthetic ticket. Customer reports email delay while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "critical",
+      "status": "resolved",
+      "created": "2026-03-18",
+      "tier": "starter",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:email-delay"
+      ],
+      "causes": [
+        "cause:clock-skew"
+      ],
+      "fixes": [
+        "fix:F-010"
+      ],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1065",
+      "title": "Repeated email delay incident",
+      "body": "Synthetic ticket. Customer reports email delay while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "low",
+      "status": "duplicate",
+      "created": "2026-08-25",
+      "tier": "starter",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:email-delay"
+      ],
+      "causes": [
+        "cause:clock-skew"
+      ],
+      "fixes": [],
+      "duplicate_of": "T-1061",
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1066",
+      "title": "Email Delay still happening",
+      "body": "Synthetic ticket. Customer reports email delay while using Lumen CRM notifications. Steps observed: sign in, open notifications, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Lumen CRM",
+      "component": "component:Lumen CRM::notifications",
+      "severity": "low",
+      "status": "investigating",
+      "created": "2026-03-06",
+      "tier": "starter",
+      "channel": "chat",
+      "symptoms": [
+        "symptom:email-delay"
+      ],
+      "causes": [],
+      "fixes": [],
+      "duplicate_of": null,
+      "team": "team:Platform Team"
+    },
+    {
+      "key": "T-1067",
+      "title": "2Fa Challenge Fails on Atlas Cloud auth",
+      "body": "Synthetic ticket. Customer reports 2FA challenge fails while using Atlas Cloud auth. Steps observed: sign in, open auth, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::auth",
+      "severity": "low",
+      "status": "investigating",
+      "created": "2026-01-11",
+      "tier": "enterprise",
+      "channel": "phone",
+      "symptoms": [
+        "symptom:2fa-challenge-fails"
+      ],
+      "causes": [],
+      "fixes": [],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    },
+    {
+      "key": "T-1068",
+      "title": "2Fa Challenge Fails after latest auth release",
+      "body": "Synthetic ticket. Customer reports 2FA challenge fails while using Atlas Cloud auth. Steps observed: sign in, open auth, repeat the action twice. No customer identifiers are included in this dataset.",
+      "product": "product:Atlas Cloud",
+      "component": "component:Atlas Cloud::auth",
+      "severity": "critical",
+      "status": "investigating",
+      "created": "2026-02-18",
+      "tier": "starter",
+      "channel": "email",
+      "symptoms": [
+        "symptom:2fa-challenge-fails"
+      ],
+      "causes": [],
+      "fixes": [],
+      "duplicate_of": null,
+      "team": "team:Auth Team"
+    }
+  ]
+}

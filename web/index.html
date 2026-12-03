@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>triage-graph · support knowledge explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 6h5M10 6v12M10 12h9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="4" cy="6" r="2.2" fill="currentColor"/>
+          <circle cx="20" cy="12" r="2.2" fill="currentColor"/>
+          <circle cx="10" cy="18" r="2.2" fill="currentColor"/>
+        </svg>
+        <span>triage-graph</span>
+        <span class="brand-sub">support knowledge explorer</span>
+      </div>
+      <div class="stats" aria-label="Graph statistics">
+        <div class="stat"><b id="stat-tickets">–</b> <span>tickets</span></div>
+        <div class="stat"><b id="stat-symptoms">–</b> <span>symptoms</span></div>
+        <div class="stat"><b id="stat-causes">–</b> <span>causes</span></div>
+        <div class="stat"><b id="stat-fixes">–</b> <span>fixes</span></div>
+        <div class="stat"><b id="stat-links">–</b> <span>links</span></div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="panel left" aria-label="Search and navigation">
+        <form id="search-form" class="stack">
+          <label class="section-title" for="search-input">Find a cause</label>
+          <div class="search-row">
+            <input id="search-input" type="search" placeholder="Describe the symptom" autocomplete="off"
+                   aria-describedby="search-hint">
+            <button class="primary" type="submit">Search</button>
+          </div>
+          <p id="search-hint" class="hint">Token matching over symptom and cause names.</p>
+        </form>
+
+        <div class="section">
+          <div class="section-title">Try an example</div>
+          <button class="preset" type="button" data-query="login loop">login loop</button>
+          <button class="preset" type="button" data-query="webhook retries">webhook retries</button>
+          <button class="preset" type="button" data-query="expired session cookie">expired session cookie</button>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Mode</div>
+          <div class="tabs" role="tablist" aria-label="Explorer mode">
+            <button class="tab" type="button" role="tab" data-mode="triage" aria-selected="true">Triage</button>
+            <button class="tab" type="button" role="tab" data-mode="graph" aria-selected="false">Graph</button>
+            <button class="tab" type="button" role="tab" data-mode="gaps" aria-selected="false">Gaps</button>
+          </div>
+          <p id="mode-note" class="hint">Recommendations from ticket history.</p>
+        </div>
+
+        <div id="gaps-panel" class="section" hidden>
+          <div class="section-title">Open gaps</div>
+          <div id="gaps-list" class="gap-list"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Legend</div>
+          <ul class="legend">
+            <li><i class="swatch ticket"></i>Ticket</li>
+            <li><i class="swatch symptom"></i>Symptom</li>
+            <li><i class="swatch cause"></i>Cause</li>
+            <li><i class="swatch fix"></i>Fix</li>
+            <li><i class="swatch doc"></i>Doc</li>
+            <li><i class="swatch team"></i>Team</li>
+          </ul>
+          <p class="hint">Solid link = evidence · dashed link = semantic relation.
+             Accent marks the recommendation path. Click or focus a node and press Enter to inspect it.</p>
+        </div>
+
+        <p id="api-status" class="status" role="status" aria-live="polite"></p>
+      </aside>
+
+      <main class="canvas" aria-label="Graph canvas">
+        <div class="canvas-head">
+          <div>
+            <h1 id="canvas-title">Ticket → Symptom → Cause → Fix → Doc</h1>
+            <p id="graph-count" class="hint">Loading graph…</p>
+          </div>
+          <div class="canvas-actions">
+            <button id="zoom-out" type="button" class="icon-btn" title="Zoom out" aria-label="Zoom out">−</button>
+            <button id="zoom-in" type="button" class="icon-btn" title="Zoom in" aria-label="Zoom in">+</button>
+            <button id="zoom-fit" type="button" class="text-btn" title="Reset view">Fit</button>
+            <button id="clear-selection" type="button" class="text-btn" title="Clear highlight">Clear</button>
+          </div>
+        </div>
+        <div class="canvas-body" id="canvas-body">
+          <svg id="graph" class="graph-svg" viewBox="0 0 1000 600" role="img"
+               aria-label="Support knowledge graph. Use Tab to reach nodes, Enter to select.">
+            <g id="graph-viewport">
+              <g id="graph-edges"></g>
+              <g id="graph-nodes"></g>
+            </g>
+          </svg>
+          <div id="canvas-status" class="canvas-overlay" role="status" aria-live="polite">
+            <div class="overlay-card">Loading graph…</div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="panel right" aria-label="Details">
+        <div class="section-title">Detail</div>
+        <div id="detail"></div>
+      </aside>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

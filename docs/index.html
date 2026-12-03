@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>triage-graph — live demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <div><strong>triage-graph</strong><span class="sub">support triage on a Relate graph</span></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main class="layout">
+  <aside class="panel left">
+    <p class="banner">Static demo of a prebuilt Relate graph snapshot. Run the full tool locally for live queries.</p>
+    <label class="field-label" for="q">Describe the problem</label>
+    <input id="q" type="search" placeholder="e.g. login loop, webhook retries, expired session cookie" autocomplete="off">
+    <div class="presets" id="presets"></div>
+    <h2 class="section-title">Symptoms</h2>
+    <ul class="list" id="symptoms"></ul>
+  </aside>
+
+  <section class="panel main">
+    <div class="result" id="result"><p class="hint">Loading graph…</p></div>
+    <svg id="chain" class="chain" aria-label="Recommendation path" role="img"></svg>
+    <h2 class="section-title">Connected tickets</h2>
+    <ul class="list tickets" id="tickets"></ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>triage-graph · synthetic data · no LLM · no API key</span>
+  <span><a href="https://github.com/abdullahsaami/triage-graph">github.com/abdullahsaami/triage-graph</a></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
